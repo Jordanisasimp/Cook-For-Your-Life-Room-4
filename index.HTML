@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>HTML + CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="endGame" id="Endgame">
+      <img src="Images/YAY.png" />
+    </div>
+    <div class="top" id="toggle-display">
+      <img
+        src="Images/Calender.png"
+        id="calender"
+        class="clickable calender"
+        onclick="showCalenderModal()"
+      />
+      <img
+        src="Images/Door.png"
+        id="door"
+        class="clickable door"
+        onclick="SwitchtoCloset()"
+      />
+      <img
+        src="Images/Beige Electronic Safe with Keypad.png"
+        id="safe"
+        class="clickable safe hidden"
+        onclick="safePin()"
+      />
+    </div>
+    <div class="clickable ramsay hidden" id="ramsay" onclick="RamsayDialogue()">
+      <img src="Images/Gordon-Ramsay.png" id="ramsayimage" />
+    </div>
+    <div class="bottom">
+      <div class="dialogue">
+        <h1 id="dialogue-name">You</h1>
+        <h1 id="dialogue-text">I need to find the mustard</h1>
+      </div>
+      <div class="dialogue-buttons">
+        <img src="Images/goback.jpeg" onclick="GobackDialogue()" alt="" />
+        <img
+          src="Images/advanceDialogue.png"
+          onclick="ProgressDialogue()"
+          alt=""
+        />
+      </div>
+    </div>
+    <img
+      src="Images/Arrow.png"
+      id="arrow"
+      class="clickable hidden arrow"
+      onclick="SwitchtoKitchen()"
+    />
+    <div class="modal" id="CalenderModal">
+      <span class="close" onclick="hideCalenderModal()">&times;</span>
+      <div class="column">
+        <img src="Images/Ramsay's Calender.png" />
+      </div>
+    </div>
+    <div class="modal" id="SafeopenModal">
+      <span class="close" onclick="hideOpenSafemodal()">&times;</span>
+      <img
+        src="Images/Burman’s Yellow Mustard Bottle Cutout.png"
+        class="clickable mustard"
+        onclick="hideOpenSafemodal()"
+      />
+      <div class="column">
+        <img src="Images/Open Empty Safe with Clean Keypad.png" />
+      </div>
+    </div>
+    <div class="modal jumpscare" id="jumpscare">
+      <img src="Images/gordon-ramsay-kitchen-nightmares.gif" />
+    </div>
+    <div class="modal center-content" id="safeModal">
+      <span class="close" onclick="hideSafeModal()">&times;</span>
+
+      <div class="keypad">
+        <div class="row"></div>
+        <div class="row">
+          <div class="num center-content" onclick="buttonClick(1)">
+            <img src="Images/1.png" class="clickable" />
+          </div>
+          <div class="num center-content" onclick="buttonClick(2)">
+            <img src="Images/2.png" class="clickable" />
+          </div>
+          <div class="num center-content" onclick="buttonClick(3)">
+            <img src="Images/3.png" class="clickable" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="num center-content" onclick="buttonClick(4)">
+            <img src="Images/4.png" class="clickable" />
+          </div>
+          <div class="num center-content" onclick="buttonClick(5)">
+            <img src="Images/5.png" class="clickable" />
+          </div>
+          <div class="num center-content" onclick="buttonClick(6)">
+            <img src="Images/6.png" class="clickable" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="num center-content" onclick="buttonClick(7)">
+            <img src="Images/7.png" class="clickable" />
+          </div>
+          <div class="num center-content" onclick="buttonClick(8)">
+            <img src="Images/8.png" class="clickable" />
+          </div>
+          <div class="num center-content" onclick="buttonClick(9)">
+            <img src="Images/9.png" class="clickable" />
+          </div>
+        </div>
+        <div class="row center-content">
+          <div class="num center-content" onclick="buttonClick('A')">
+            <img src="Images/A.png" class="clickable" />
+          </div>
+          <div class="num center-content" onclick="buttonClick(0)">
+            <img src="Images/0.png" class="clickable" />
+          </div>
+          <div class="num center-content" onclick="buttonClick('B')">
+            <img src="Images/B.png" class="clickable" />
+          </div>
+        </div>
+        <div class="row"></div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
