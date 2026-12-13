@@ -1,6 +1,8 @@
 let password = "";
 let showRamsay = false;
 let wrongAttempts = 0;
+let hasMustard = false;
+let appliedMustard = false;
 
 const Ramsaydialogue = [
   "FINALLY! You stupid donkey! What took you so long?!",
@@ -18,9 +20,10 @@ const dialogue = [
   "I need to find the mustard...",
   "Ramsay said he keeps it somewhere in his closet.",
   "Apparently, it's locked inside a safe and has a 4 digit code. Of course it is.",
+  "The code is supposed to be backwards. Whatever that means.",
   "I need to figure out the combination and get that mustard.",
 ];
-
+const noMustard = ["I need to apply the mustard onto the burger!"];
 let dialogueIndex = 0;
 let curDialogue;
 curDialogue = dialogue;
@@ -36,7 +39,10 @@ function hideCalenderModal() {
 function showOpenSafemodal() {
   document.getElementById("SafeopenModal").style.display = "flex";
 }
-
+function CollectMustard() {
+  hideOpenSafemodal();
+  hasMustard = true;
+}
 function hideOpenSafemodal() {
   document.getElementById("SafeopenModal").style.display = "none";
   showRamsay = true;
@@ -66,6 +72,17 @@ function ToggleImages() {
 }
 
 function SwitchtoKitchen() {
+  if (hasMustard && !appliedMustard) {
+    dialogueIndex = 0;
+    curDialogue = noMustard;
+
+    document.querySelector(".bottom").style.display = "flex";
+
+    document.getElementById("dialogue-name").textContent = "You";
+
+    document.getElementById("dialogue-text").textContent = curDialogue[0];
+    return;
+  }
   document.body.style.backgroundImage = "url('Images/Kitchen.jpeg')";
 
   if (showRamsay) {
@@ -74,7 +91,12 @@ function SwitchtoKitchen() {
 
   ToggleImages();
 }
-
+function burgerClick() {
+  if (hasMustard) {
+    appliedMustard = true;
+    document.getElementById("BurgsMustard").src = "Images/burgswithMustard.png";
+  }
+}
 function buttonClick(input) {
   const sound = new Audio("Sounds/Click.mp3");
   sound.play();
@@ -82,7 +104,7 @@ function buttonClick(input) {
   password += input.toString();
 
   if (password.length >= 4) {
-    if (password.slice(-4) == "0530") {
+    if (password.slice(-4) == "0350") {
       const sound2 = new Audio("Sounds/open.mp3");
       sound2.play();
 
@@ -141,4 +163,5 @@ function RamsayDialogue() {
   document.getElementById("dialogue-name").textContent = "Gordon Ramsay";
 
   document.getElementById("dialogue-text").textContent = curDialogue[0];
+  document.getElementById("BurgsMustard").classList.add("hidden");
 }
