@@ -20,7 +20,15 @@ img {
   height: 75%;
   width: 100%;
 }
-
+.burger {
+  bottom: 250px;
+  right: -350px;
+  width: fit-content;
+}
+.burger img {
+  height: auto;
+  width: 450px;
+}
 .progress {
   width: 150%;
   height: auto;
@@ -178,7 +186,7 @@ h1 {
 .arrow {
   width: 200px;
   height: auto;
-  bottom: -10%;
+  bottom: 13.5%;
   left: 90%;
 }
 
